@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv01';
+  }
+
+  /* Paper grain + warm radial glow background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(1100px 700px at 8% -8%, rgba(46,158,110,0.12), transparent 60%),
+      radial-gradient(900px 620px at 100% 0%, rgba(224,137,46,0.12), transparent 55%);
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.04;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Tabular, lining figures for all numeric readouts */
+  .nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl2 border border-line bg-[#FBF8F1] shadow-card;
+  }
+
+  .field-label {
+    @apply text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-ink-soft;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-ink-soft;
+  }
+
+  /* Range slider — themed across browsers */
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--track, #D8CFBE);
+    outline: none;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 20px;
+    width: 20px;
+    border-radius: 999px;
+    background: #0E3A2C;
+    border: 3px solid #FBF8F1;
+    box-shadow: 0 2px 6px rgba(14,58,44,0.4);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  input[type='range']::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+  input[type='range']::-moz-range-thumb {
+    height: 20px;
+    width: 20px;
+    border-radius: 999px;
+    background: #0E3A2C;
+    border: 3px solid #FBF8F1;
+    box-shadow: 0 2px 6px rgba(14,58,44,0.4);
+    cursor: pointer;
+  }
+}
+
+::selection {
+  background: rgba(224, 137, 46, 0.28);
+}
+
+/* Slim scrollbar for chat + tables */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #D8CFBE;
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
