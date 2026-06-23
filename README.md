@@ -69,3 +69,8 @@ Have `routeQuery` `fetch()` that endpoint and map the returned id back through
 
 Educational estimates only — not financial advice. Tax logic reflects FY 2025-26
 (AY 2026-27) for a resident individual below 60. Verify with a professional before acting.
+
+## Deployment
+
+Static site — deployable to Vercel, Netlify, or GitHub Pages.
+Build with `npm run build`; output goes to `dist/`.
