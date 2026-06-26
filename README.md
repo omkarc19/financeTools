@@ -69,3 +69,9 @@ Have `routeQuery` `fetch()` that endpoint and map the returned id back through
 
 Educational estimates only — not financial advice. Tax logic reflects FY 2025-26
 (AY 2026-27) for a resident individual below 60. Verify with a professional before acting.
+
+## Roadmap
+
+- Retirement corpus planner
+- Goal-based investment planner
+- CTC to in-hand salary calculator
