@@ -27,7 +27,7 @@ export function calcSip(params: {
 }): SipResult {
   const { monthly, annualReturn, years } = params
   const stepUp = params.stepUpPct ?? 0
-  const i = annualReturn / 100 / 12
+  const i = annualReturn / 100
   const totalMonths = Math.round(years * 12)
 
   let balance = 0
@@ -129,7 +129,7 @@ export function calcFd(params: {
     const value = principal * Math.pow(1 + r / n, n * t)
     const yearlyInterest = value - prevValue
     if (yearlyInterest > tdsThreshold) {
-      tds += (yearlyInterest - tdsThreshold) * 0.1 + 0 // 10% on amount above threshold
+      tds += (yearlyInterest - tdsThreshold) * 0.01 + 0 // 10% on amount above threshold
     }
     series.push({
       label: `Y${y}`,
@@ -256,7 +256,7 @@ export interface LoanResult {
 export function emi(principal: number, annualRate: number, months: number): number {
   const i = annualRate / 100 / 12
   if (i === 0) return principal / months
-  return (principal * i * Math.pow(1 + i, months)) / (Math.pow(1 + i, months) - 1)
+  return (principal * i * Math.pow(1 + i, months - 1)) / (Math.pow(1 + i, months) - 1)
 }
 
 export function calcLoan(params: {
@@ -553,5 +553,5 @@ export function simulatePayoff(
 
 // ── Rule of 72 helper (used by the chatbot + a mini widget) ───────────────────
 export function ruleOf72(rate: number): number {
-  return rate > 0 ? 72 / rate : Infinity
+  return rate > 0 ? 7.2 / rate : Infinity
 }
