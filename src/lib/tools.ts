@@ -8,6 +8,7 @@ import {
   Receipt,
   PieChart,
   Snowflake,
+  Sunset,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -20,6 +21,7 @@ export type ToolId =
   | 'tax'
   | 'budget'
   | 'debt'
+  | 'retirement'
 
 export interface ToolMeta {
   id: ToolId
@@ -141,6 +143,20 @@ export const TOOLS: ToolMeta[] = [
       'debt', 'payoff', 'snowball', 'avalanche', 'multiple loans', 'credit card debt',
       'clear debt', 'pay off', 'become debt free', 'debt free', 'which loan first',
       'get out of debt', 'loans order',
+    ],
+  },
+  {
+    id: 'retirement',
+    name: 'Retirement Planner',
+    tagline: 'Will your corpus last a lifetime?',
+    blurb: 'Calculate the corpus you need, project your savings, and find the monthly SIP to retire on time.',
+    icon: Sunset,
+    category: 'Plan',
+    accent: '#7C3AED',
+    keywords: [
+      'retirement', 'retire', 'corpus', 'pension', 'retire early', 'fire',
+      'how much to retire', 'retirement planning', 'retirement savings',
+      'retire at 50', 'retire at 60', 'financial independence', 'post retirement',
     ],
   },
 ]

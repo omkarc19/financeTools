@@ -11,6 +11,7 @@ import LoanTool from './tools/LoanTool'
 import TaxTool from './tools/TaxTool'
 import BudgetTool from './tools/BudgetTool'
 import DebtTool from './tools/DebtTool'
+import RetirementTool from './tools/RetirementTool'
 
 const TOOL_COMPONENTS: Record<ToolId, () => JSX.Element> = {
   sip: SipTool,
@@ -21,6 +22,7 @@ const TOOL_COMPONENTS: Record<ToolId, () => JSX.Element> = {
   tax: TaxTool,
   budget: BudgetTool,
   debt: DebtTool,
+  retirement: RetirementTool,
 }
 
 const CATEGORIES = ['Invest', 'Save', 'Borrow', 'Plan'] as const
